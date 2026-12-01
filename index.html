@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare random and stratified samples on a synthetic grid and see how sampling choices affect an estimate.">
+  <title>Catalog Grid Sampling Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main class="lab sampling">
+  <header class="intro">
+    <div><h1>Catalog Grid Sampling Lab</h1><p>Compare random and stratified samples on a synthetic grid and see how sampling choices affect an estimate.</p></div>
+    <a href="https://github.com/netcodermike/catalog-grid-sampling-lab">Project source ↗</a>
+  </header>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="display-heading">
+      <h2 id="display-heading">Synthetic catalog grid</h2>
+      <svg id="plot" class="plot" viewBox="0 0 610 500" role="img" aria-label="Grid showing measurements and sample locations"></svg>
+      <dl id="stats" class="stats"></dl>
+      <p id="status" role="status"></p>
+    </section>
+    <section class="panel settings" aria-labelledby="settings-heading">
+      <h2 id="settings-heading">Controls</h2>
+
+        <label>Population pattern<select id="pattern"><option value="gradient">Broad gradient</option><option value="cluster">Localized cluster</option><option value="bands">Alternating bands</option></select></label>
+        <div class="fields">
+          <label>Sample size<select id="count"><option>12</option><option selected>24</option><option>36</option><option>48</option><option>72</option><option>144</option></select></label>
+          <label>Seed<input id="seed" type="number" min="1" max="99999" step="1" value="28"></label>
+        </div>
+        <label>Displayed sample<select id="method"><option value="both">Both methods</option><option value="random">Simple random</option><option value="stratified">Stratified</option></select></label>
+        <div class="actions"><button id="resample" type="button">Next seed</button></div>
+        <p>Violet outlines mark simple random picks. Mint dots mark stratified picks. The same seed repeats a draw.</p>
+
+      <details><summary>How it works</summary><p>The 12 × 12 population is fully known in this exercise. A simple random draw samples unique cells across the full grid. Stratified sampling draws the same count from each of twelve equally sized regions.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
