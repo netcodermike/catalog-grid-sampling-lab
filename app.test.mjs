@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { compareSamples, population } from './app.mjs';
+import { compareSamples, compareTrials, population } from './app.mjs';
 
 test('the seed repeats both draws and each draw is without replacement', () => {
   const data = compareSamples('gradient', 24, 28);
@@ -29,4 +29,17 @@ test('reject invalid controls instead of silently reducing the sample', () => {
   assert.throws(() => compareSamples('gradient', 20, 1), /multiple/);
   assert.throws(() => compareSamples('gradient', 12, 0), /Seed/);
   assert.throws(() => population('missing'), /pattern/);
+});
+
+test('successive seeds produce diverse first draws', () => {
+  const firstPicks = Array.from({ length: 100 }, (_, index) => compareSamples('gradient', 12, index + 1).simple[0].index);
+  assert.ok(new Set(firstPicks).size >= 55);
+});
+
+test('trial error is reproducible and a census has zero error', () => {
+  const first = compareTrials('bands', 24, 99970);
+  assert.deepEqual(compareTrials('bands', 24, 99970), first);
+  assert.ok(first.simple > 0 && first.stratified > 0);
+  assert.deepEqual(compareTrials('bands', 144, 1), { simple: 0, stratified: 0 });
+  assert.throws(() => compareTrials('bands', 24, 1, 0), /1 to 500/);
 });
